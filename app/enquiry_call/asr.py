@@ -1,4 +1,6 @@
 """Whisper ASR transcription, sentence reconstruction, and domain phonetic normalization."""
+
+name = "subash"
 import logging
 import math
 import re
