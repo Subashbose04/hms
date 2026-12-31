@@ -1,4 +1,11 @@
 """Whisper ASR transcription, sentence reconstruction, and domain phonetic normalization."""
+
+name = "subash"
+age =90
+for i in range(age):
+    print(f"Happy Birthday {name}! You are now {i + 1} years old.")
+
+
 import logging
 import math
 import re

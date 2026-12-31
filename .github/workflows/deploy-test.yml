@@ -1,0 +1,38 @@
+
+name: Python Test Deployment
+
+on:
+  push:
+    branches:
+      - test
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, windows, x64]
+
+    steps:
+      - name: Checkout latest code
+        uses: actions/checkout@v4
+
+      - name: Show latest commit
+        shell: powershell
+        run: |
+          git log -1 --oneline
+
+      - name: Deploy files to Windows
+        shell: powershell
+        run: |
+          $Source = $env:GITHUB_WORKSPACE
+          $Destination = "D:\PythonDeployments\MyPythonApp"
+
+          New-Item -ItemType Directory -Path $Destination -Force | Out-Null
+
+          robocopy $Source $Destination /MIR /R:2 /W:2 `
+            /XD ".git" ".venv" "venv" "__pycache__" `
+            /XF ".env"
+
+          if ($LASTEXITCODE -ge 8) {
+            throw "Deployment failed"
+          }
+
+          Write-Host "Deployment completed successfully!"
