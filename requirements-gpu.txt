@@ -1,0 +1,12 @@
+# ==============================================================================
+# GPU-Enabled Installation for CUDA-supported servers
+# ==============================================================================
+# For Linux / Windows servers with NVIDIA GPUs:
+#
+# 1. Install CUDA-enabled PyTorch first:
+#    pip install torch --index-url https://download.pytorch.org/whl/cu121
+#
+# 2. Then install the rest of the dependencies:
+#    pip install -r requirements.txt
+#
+# Faster-Whisper automatically uses CUDA/cuDNN when available with float16.

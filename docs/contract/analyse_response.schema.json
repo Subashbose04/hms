@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Enquiry call analyse response (API-HMS-ECA-001 section 22)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "session_id", "bot_reply", "releated_questions", "translated_transcript", "feedback", "time_taken_sec",
+    "conversation_feel", "agent_improvement_areas", "audio_quality", "sentiment", "reason_for_sentiment_result",
+    "Agent_performance_summary", "ScriptAdherenceScore", "TalkToListenRatio", "CrossSellUpsellAttempts",
+    "CrossSellUpsellDetails", "PolitenessProfessionalismScore", "ResolutionEffectivenessScore", "CsatPrediction",
+    "CallDisposition", "FollowUpRequired", "AgentName", "CustomerName", "audio_duration", "word_count",
+    "diarization"
+  ],
+  "properties": {
+    "session_id": {"type": "string"},
+    "bot_reply": {"type": "string"},
+    "releated_questions": {"type": "array", "items": {"type": "string"}},
+    "translated_transcript": {"type": "string"},
+    "feedback": {"type": "string"},
+    "time_taken_sec": {"type": "number", "minimum": 0},
+    "conversation_feel": {"type": "string"},
+    "agent_improvement_areas": {"type": "string"},
+    "audio_quality": {"enum": ["clear", "noisy", "distorted"]},
+    "sentiment": {"enum": ["positive", "neutral", "negative"]},
+    "reason_for_sentiment_result": {"type": "string"},
+    "Agent_performance_summary": {"type": "string"},
+    "ScriptAdherenceScore": {"type": "integer", "minimum": 0, "maximum": 10},
+    "TalkToListenRatio": {"type": "string", "pattern": "^\\d+:\\d+$"},
+    "CrossSellUpsellAttempts": {"type": "boolean"},
+    "CrossSellUpsellDetails": {"type": "string"},
+    "PolitenessProfessionalismScore": {"type": "integer", "minimum": 0, "maximum": 10},
+    "ResolutionEffectivenessScore": {"type": "integer", "minimum": 0, "maximum": 10},
+    "CsatPrediction": {"type": "number", "minimum": 0, "maximum": 5},
+    "CallDisposition": {"type": "string"},
+    "FollowUpRequired": {"type": "boolean"},
+    "AgentName": {"type": "string"},
+    "CustomerName": {"type": "string"},
+    "audio_duration": {"type": "number", "minimum": 0},
+    "word_count": {"type": "integer", "minimum": 0},
+    "diarization": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["start", "end", "speaker", "text"],
+        "properties": {
+          "start": {"type": "string", "pattern": "^\\d+:\\d{2}:\\d{2}$"},
+          "end": {"type": "string", "pattern": "^\\d+:\\d{2}:\\d{2}$"},
+          "speaker": {"enum": ["Speaker 1", "Speaker 2"]},
+          "text": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

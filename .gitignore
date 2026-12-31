@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.vscode/
+.vs/
+.venv311_x64/
+*.pyc
+.env
+pretrained_models/
+.ven312/
+.venv312/

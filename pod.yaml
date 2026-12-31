@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: mca-call-enquiry-pod
+
+spec:
+  containers:
+    - name: mca-call-enquiry
+      image: mca-call-enquiry:v1
+      imagePullPolicy: IfNotPresent
+
+      ports:
+        - containerPort: 8090

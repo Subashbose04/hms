@@ -1,0 +1,16 @@
+
+.venv/
+.venv312/
+__pycache__/
+*.py[cod]
+.git/
+.vscode/
+.env
+.env.*
+audio for testing/
+backup_before_diarization_fix/
+Kubernetes-Learning/
+.pytest_cache/
+.mypy_cache/
+*.log
+batch_58_results.jsonl
